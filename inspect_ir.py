@@ -7,9 +7,9 @@ import soundfile as sf
 import math
 from pathlib import Path
 
-data_ir_name_from_baus = Path('/home/tengu/ir-inspector/data')
+data_ir = Path('/home/tengu/ir-inspector/data')
 
-for wav in sorted(data_ir_name_from_baus.glob('*.wav')):
+for wav in sorted(data_ir.glob('*.wav')):
     print(wav.name)
     file_size = wav.stat().st_size
 
