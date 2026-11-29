@@ -5,15 +5,19 @@
 
 import soundfile as sf
 import math
+from pathlib import Path
 
+ir_path = Path('/home/tengu/ir-inspector/data/MES 4X12 V30 V5.wav')
 
-read_file = sf.read('/home/tengu/ir-inspector/data/MES 4X12 V30 V4 no HP.wav')
+file_size = ir_path.stat().st_size
+
+read_file = sf.read(ir_path)
 
 #print(read_file)
 
 samples, sample_rate = read_file
 
-bit_depth = math.floor((28880 / len(samples)) * 8)
+bit_depth = math.floor((file_size / len(samples)) * 8)
 
 print(f'Sample Rate: {sample_rate}Hz')
 print(f'Samples: {len(samples)}')
