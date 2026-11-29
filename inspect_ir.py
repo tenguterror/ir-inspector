@@ -7,18 +7,18 @@ import soundfile as sf
 import math
 from pathlib import Path
 
-ir_path = Path('/home/tengu/ir-inspector/data/MES 4X12 V30 V5.wav')
+data_ir = Path('/home/tengu/ir-inspector/data')
 
-file_size = ir_path.stat().st_size
+for wav in sorted(data_ir.glob('*.wav')):
+    print(wav.name)
+    file_size = wav.stat().st_size
 
-read_file = sf.read(ir_path)
+    read_file = sf.read(wav)
 
-#print(read_file)
+    samples, sample_rate = read_file
 
-samples, sample_rate = read_file
+    bit_depth = math.floor((file_size / len(samples)) * 8)
 
-bit_depth = math.floor((file_size / len(samples)) * 8)
-
-print(f'Sample Rate: {sample_rate}Hz')
-print(f'Samples: {len(samples)}')
-print(f'Bit depth: {bit_depth}')
+    print(f'Sample Rate: {sample_rate}Hz')
+    print(f'Samples: {len(samples)}')
+    print(f'Bit depth: {bit_depth}')
